@@ -1,0 +1,277 @@
+.envelopeContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-champagne-light);
+  z-index: 1000;
+  perspective: 2000px;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 3.5s;
+}
+
+.envelopeContainer.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelopeWrapper {
+  position: relative;
+  width: 85vw;
+  max-width: 1000px;
+  aspect-ratio: 1.6 / 1;
+  transform-style: preserve-3d;
+  transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.15);
+}
+
+.cameraGliding {
+  animation: cameraGlide 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cameraGlide {
+  from {
+    transform: scale(0.9) translateY(20px) rotateX(5deg);
+  }
+  to {
+    transform: scale(1) translateY(0) rotateX(0deg);
+  }
+}
+
+/* Envelope Back (inside of the envelope) */
+.envelopeBack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-envelope-inside);
+  background-image: url('/floral_pattern.png');
+  background-size: 300px;
+  background-blend-mode: multiply;
+  border-radius: 8px;
+  box-shadow: inset 0 0 60px rgba(63, 76, 59, 0.15); /* Soft olive shadow */
+  z-index: 1;
+}
+
+/* The Card inside */
+.card {
+  position: absolute;
+  bottom: 5px;
+  left: 2%;
+  width: 96%;
+  height: 95%;
+  background-color: var(--color-envelope-card);
+  background-image: url('/floral_corner.png');
+  background-position: top left;
+  background-repeat: no-repeat;
+  background-size: clamp(150px, 20vw, 300px);
+  background-blend-mode: multiply;
+  border-radius: 4px;
+  box-shadow: 0 -8px 25px rgba(0,0,0,0.08);
+  z-index: 2;
+  transition: all 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/floral_corner.png');
+  background-position: bottom right;
+  background-repeat: no-repeat;
+  background-size: clamp(150px, 20vw, 300px);
+  background-blend-mode: multiply;
+  transform: rotate(180deg);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* The inner contents of the card before full screen */
+.cardContent {
+  opacity: 0;
+  transition: opacity 1s ease 2s;
+  text-align: center;
+}
+
+.card.cardRise {
+  transform: translateY(-90%);
+  z-index: 5;
+}
+
+.card.cardExpand {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  bottom: auto;
+  transform: translateY(0);
+  border-radius: 0;
+  z-index: 100;
+}
+
+.cardExpand .cardContent {
+  opacity: 1;
+}
+
+/* Envelope Front */
+.envelopeFront {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Flaps */
+.flapLeft,
+.flapRight,
+.flapBottom {
+  position: absolute;
+  background-color: var(--color-ivory);
+}
+
+.flapLeft {
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background: linear-gradient(to right, var(--color-ivory-dark), var(--color-ivory));
+}
+
+.flapRight {
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  background: linear-gradient(to left, var(--color-ivory-dark), var(--color-ivory));
+}
+
+.flapBottom {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  background: linear-gradient(to top, var(--color-ivory-shadow), var(--color-ivory));
+  z-index: 4;
+  filter: drop-shadow(0 -5px 15px rgba(0,0,0,0.1));
+}
+
+/* Top Flap (opens) */
+.flapTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: linear-gradient(to bottom, var(--color-ivory-shadow), var(--color-ivory));
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 5;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15));
+}
+
+.flapTop.open {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Wax Seal */
+.waxSeal {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  z-index: 6;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.waxSeal:hover {
+  transform: translateX(-50%) scale(1.05);
+}
+
+.sealTop,
+.sealBottom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-olive-dark);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 5px 10px rgba(0,0,0,0.3);
+  color: var(--color-gold);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.sealTop {
+  top: 0;
+  height: 50%;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  transform-origin: top;
+}
+
+.sealBottom {
+  bottom: 0;
+  height: 50%;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Text inside seal */
+.sealTextTop {
+  position: absolute;
+  top: 15px;
+}
+
+.sealTextBottom {
+  position: absolute;
+  bottom: 15px;
+}
+
+/* The unlocking mechanism */
+.waxSeal.unlocked .sealTop {
+  transform: translateY(-10px);
+  opacity: 0;
+}
+
+.waxSeal.unlocked .sealBottom {
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+/* Custom textured overlay for the paper */
+.paperTexture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.03%22/%3E%3C/svg%3E');
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}

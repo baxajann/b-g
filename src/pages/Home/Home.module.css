@@ -1,0 +1,78 @@
+.home {
+  padding-bottom: 60px;
+}
+
+.banner {
+  margin: 24px 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  height: 400px;
+  background: linear-gradient(135deg, var(--primary) 0%, #9b4dff 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 64px;
+  color: white;
+}
+
+.bannerContent {
+  max-width: 500px;
+  z-index: 2;
+}
+
+.bannerTitle {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.bannerDesc {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 32px;
+}
+
+.bannerBtn {
+  background: white;
+  color: var(--primary);
+  padding: 14px 32px;
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform var(--transition-fast);
+}
+
+.bannerBtn:hover {
+  transform: translateY(-2px);
+}
+
+.section {
+  margin-top: 48px;
+}
+
+.sectionTitle {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .banner {
+    height: 300px;
+    padding: 0 24px;
+  }
+  .bannerTitle {
+    font-size: 32px;
+  }
+}

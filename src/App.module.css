@@ -1,0 +1,16 @@
+.app {
+  min-height: 100vh;
+  background-color: var(--color-ivory);
+  overflow-x: hidden;
+}
+
+.mainContent {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.mainContent.visible {
+  opacity: 1;
+  visibility: visible;
+}

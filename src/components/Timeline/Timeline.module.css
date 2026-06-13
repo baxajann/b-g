@@ -1,0 +1,137 @@
+.timelineSection {
+  padding: var(--spacing-section) 20px;
+  background-color: var(--color-champagne-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-size: 3rem;
+  color: var(--color-olive-dark);
+  margin-bottom: 6rem;
+  text-align: center;
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* The center rose-gold line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--color-rose-gold), var(--color-rose-gold), transparent);
+  transform: translateX(-50%);
+}
+
+.timelineItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6rem;
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timelineItem.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timelineItem:last-child {
+  margin-bottom: 0;
+}
+
+/* The olive-green marker */
+.marker {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-olive);
+  border: 4px solid var(--color-champagne-light);
+  box-shadow: 0 0 0 2px var(--color-rose-gold);
+  z-index: 2;
+  transition: all 0.5s ease;
+}
+
+.timelineItem:hover .marker {
+  transform: translate(-50%, 0) scale(1.2);
+  background-color: var(--color-gold);
+}
+
+.timeContainer, .contentContainer {
+  width: 42%;
+}
+
+/* Alternating sides */
+.timelineItem:nth-child(odd) .timeContainer {
+  text-align: right;
+  padding-right: 2rem;
+}
+
+.timelineItem:nth-child(odd) .contentContainer {
+  text-align: left;
+  padding-left: 2rem;
+}
+
+.timelineItem:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.timelineItem:nth-child(even) .timeContainer {
+  text-align: left;
+  padding-left: 2rem;
+}
+
+.timelineItem:nth-child(even) .contentContainer {
+  text-align: right;
+  padding-right: 2rem;
+}
+
+.time {
+  font-size: 1.5rem;
+  color: var(--color-rose-gold);
+  letter-spacing: 2px;
+}
+
+.content {
+  font-size: 1.5rem;
+  color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+  .timeline::before {
+    left: 20px;
+  }
+  .marker {
+    left: 20px;
+  }
+  .timelineItem, .timelineItem:nth-child(even) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 60px;
+    gap: 0.5rem;
+  }
+  .timeContainer, .contentContainer,
+  .timelineItem:nth-child(odd) .timeContainer, 
+  .timelineItem:nth-child(odd) .contentContainer,
+  .timelineItem:nth-child(even) .timeContainer, 
+  .timelineItem:nth-child(even) .contentContainer {
+    width: 100%;
+    text-align: left;
+    padding: 0;
+  }
+}

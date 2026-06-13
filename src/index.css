@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+:root {
+  /* Rich Antique Luxury Ivory Palette */
+  --color-ivory: #F8EFE6;         /* Antique ivory, warmer and richer */
+  --color-ivory-dark: #EDDFD0;    /* Soft parchment depth */
+  --color-ivory-shadow: #E2D1C1;  /* Deep antique cream for shadows */
+  
+  /* Envelope specifics */
+  --color-envelope-inside: #E8E4D9; /* Muted olive-infused cream */
+  --color-envelope-card: #FAF4EB;   /* Champagne ivory for the card */
+  
+  /* Warm champagne */
+  --color-champagne: #F2E8D9;
+  --color-champagne-light: #FAF5EE;
+  
+  /* Muted olive green & sage green */
+  --color-olive: #5B6A56;
+  --color-olive-dark: #3F4C3B;
+  --color-sage: #9CAD95;
+  --color-sage-light: #C4CEC0;
+  
+  /* Accent colors */
+  --color-rose-gold: #B76E79;
+  --color-gold: #C5A059;
+  --color-gold-light: #E0C792;
+  
+  /* Text colors */
+  --text-main: #2A3027;
+  --text-secondary: #5B6A56;
+  --text-light: #FDFBF7;
+  
+  /* Typography */
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-cinzel: 'Cinzel', serif;
+  
+  /* Spacing */
+  --spacing-section: 6rem;
+  --spacing-element: 2rem;
+  
+  /* Transitions */
+  --transition-smooth: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--color-ivory);
+  background-image: url('/floral_pattern.png');
+  background-repeat: repeat;
+  background-size: 600px;
+  background-blend-mode: multiply;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-olive);
+  color: var(--color-ivory);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.script-text {
+  font-family: var(--font-script);
+}
+
+.serif-text {
+  font-family: var(--font-serif);
+}
+
+.sans-text {
+  font-family: var(--font-sans);
+}
+
+.cinzel-text {
+  font-family: var(--font-cinzel);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input, textarea {
+  font-family: inherit;
+}
+
+/* Utility classes for backgrounds */
+.bg-ivory { background-color: var(--color-ivory); }
+.bg-champagne { background-color: var(--color-champagne-light); }
+.bg-olive { background-color: var(--color-olive); color: var(--color-ivory); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-slow) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-slow) forwards;
+}
